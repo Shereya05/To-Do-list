@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Improvement To-Do List Website</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .skill-section {
+      margin-bottom: 30px;
+    }
+    .skill-section h2 {
+      color: #007bff;
+      border-bottom: 2px solid #007bff;
+      padding-bottom: 5px;
+    }
+    input {
+      width: calc(100% - 100px);
+      padding: 8px;
+      margin-right: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button.add-btn {
+      padding: 8px 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button.add-btn:hover {
+      background-color: #218838;
+    }
+    button.log-btn {
+      padding: 8px 20px;
+      background-color: #17a2b8;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button.log-btn:hover {
+      background-color: #138496;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      padding: 10px;
+      background: #f9f9f9;
+      margin-bottom: 5px;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    li.completed {
+      text-decoration: line-through;
+      color: #6c757d;
+    }
+    .task-text {
+      flex-grow: 1;
+    }
+    button.complete-btn {
+      background: #ffc107;
+      color: white;
+      padding: 5px 10px;
+      margin-right: 5px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button.complete-btn:hover {
+      background: #e0a800;
+    }
+    button.delete-btn {
+      background: #dc3545;
+      color: white;
+      padding: 5px 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button.delete-btn:hover {
+      background: #c82333;
+    }
+    .progress {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #6c757d;
+    }
+    .history {
+      margin-top: 20px;
+      background: #f9f9f9;
+      padding: 10px;
+      border-radius: 4px;
+    }
+    .history h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .history ul {
+      margin: 0;
+    }
+    .history li {
+      background: none;
+      padding: 5px 0;
+      margin: 0;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Skill Improvement To-Do List</h1>
+    <p>Welcome to your personal skill improvement tracker! Add tasks for each skill, mark them as complete, track your progress, and log daily progress to store historical data. Tasks and progress history are saved locally in your browser.</p>
+
+    <!-- SQL Section -->
+    <div class="skill-section">
+      <h2>SQL</h2>
+      <input type="text" id="sqlInput" placeholder="Add SQL task (e.g., Complete 5 queries)">
+      <button class="add-btn" onclick="addTask('sql')">Add</button>
+      <ul id="sqlList"></ul>
+      <div class="progress" id="sqlProgress">Progress: 0/0 (0%)</div>
+      <button class="log-btn" onclick="logDailyProgress('sql')">Log Today's Progress</button>
+      <div class="history" id="sqlHistory">
+        <h3>Daily Progress History</h3>
+        <ul></ul>
+      </div>
+    </div>
+
+    <!-- Java Section -->
+    <div class="skill-section">
+      <h2>Java</h2>
+      <input type="text" id="javaInput" placeholder="Add Java task (e.g., Solve 10 problems)">
+      <button class="add-btn" onclick="addTask('java')">Add</button>
+      <ul id="javaList"></ul>
+      <div class="progress" id="javaProgress">Progress: 0/0 (0%)</div>
+      <button class="log-btn" onclick="logDailyProgress('java')">Log Today's Progress</button>
+      <div class="history" id="javaHistory">
+        <h3>Daily Progress History</h3>
+        <ul></ul>
+      </div>
+    </div>
+
+    <!-- PowerBI Section -->
+    <div class="skill-section">
+      <h2>PowerBI</h2>
+      <input type="text" id="powerbiInput" placeholder="Add PowerBI task (e.g., Build dashboard)">
+      <button class="add-btn" onclick="addTask('powerbi')">Add</button>
+      <ul id="powerbiList"></ul>
+      <div class="progress" id="powerbiProgress">Progress: 0/0 (0%)</div>
+      <button class="log-btn" onclick="logDailyProgress('powerbi')">Log Today's Progress</button>
+      <div class="history" id="powerbiHistory">
+        <h3>Daily Progress History</h3>
+        <ul></ul>
+      </div>
+    </div>
+
+    <!-- JavaScript Section -->
+    <div class="skill-section">
+      <h2>JavaScript</h2>
+      <input type="text" id="javascriptInput" placeholder="Add JavaScript task (e.g., Finish module)">
+      <button class="add-btn" onclick="addTask('javascript')">Add</button>
+      <ul id="javascriptList"></ul>
+      <div class="progress" id="javascriptProgress">Progress: 0/0 (0%)</div>
+      <button class="log-btn" onclick="logDailyProgress('javascript')">Log Today's Progress</button>
+      <div class="history" id="javascriptHistory">
+        <h3>Daily Progress History</h3>
+        <ul></ul>
+      </div>
+    </div>
+
+    <!-- HTML Section -->
+    <div class="skill-section">
+      <h2>HTML</h2>
+      <input type="text" id="htmlInput" placeholder="Add HTML task (e.g., Build a page)">
+      <button class="add-btn" onclick="addTask('html')">Add</button>
+      <ul id="htmlList"></ul>
+      <div class="progress" id="htmlProgress">Progress: 0/0 (0%)</div>
+      <button class="log-btn" onclick="logDailyProgress('html')">Log Today's Progress</button>
+      <div class="history" id="htmlHistory">
+        <h3>Daily Progress History</h3>
+        <ul></ul>
+      </div>
+    </div>
+
+    <!-- CSS Section -->
+    <div class="skill-section">
+      <h2>CSS</h2>
+      <input type="text" id="cssInput" placeholder="Add CSS task (e.g., Style a layout)">
+      <button class="add-btn" onclick="addTask('css')">Add</button>
+      <ul id="cssList"></ul>
+      <div class="progress" id="cssProgress">Progress: 0/0 (0%)</div>
+      <button class="log-btn" onclick="logDailyProgress('css')">Log Today's Progress</button>
+      <div class="history" id="cssHistory">
+        <h3>Daily Progress History</h3>
+        <ul></ul>
+      </div>
+    </div>
+
+    <!-- Communication Section -->
+    <div class="skill-section">
+      <h2>Communication</h2>
+      <input type="text" id="communicationInput" placeholder="Add Communication task (e.g., Practice speech)">
+      <button class="add-btn" onclick="addTask('communication')">Add</button>
+      <ul id="communicationList"></ul>
+      <div class="progress" id="communicationProgress">Progress: 0/0 (0%)</div>
+      <button class="log-btn" onclick="logDailyProgress('communication')">Log Today's Progress</button>
+      <div class="history" id="communicationHistory">
+        <h3>Daily Progress History</h3>
+        <ul></ul>
+      </div>
+    </div>
+
+    <!-- Cybersecurity Section -->
+    <div class="skill-section">
+      <h2>Cybersecurity</h2>
+      <input type="text" id="cybersecurityInput" placeholder="Add Cybersecurity task (e.g., Complete lab)">
+      <button class="add-btn" onclick="addTask('cybersecurity')">Add</button>
+      <ul id="cybersecurityList"></ul>
+      <div class="progress" id="cybersecurityProgress">Progress: 0/0 (0%)</div>
+      <button class="log-btn" onclick="logDailyProgress('cybersecurity')">Log Today's Progress</button>
+      <div class="history" id="cybersecurityHistory">
+        <h3>Daily Progress History</h3>
+        <ul></ul>
+      </div>
+    </div>
+
+    <!-- Aptitude Section -->
+    <div class="skill-section">
+      <h2>Aptitude</h2>
+      <input type="text" id="aptitudeInput" placeholder="Add Aptitude task (e.g., Solve 20 questions)">
+      <button class="add-btn" onclick="addTask('aptitude')">Add</button>
+      <ul id="aptitudeList"></ul>
+      <div class="progress" id="aptitudeProgress">Progress: 0/0 (0%)</div>
+      <button class="log-btn" onclick="logDailyProgress('aptitude')">Log Today's Progress</button>
+      <div class="history" id="aptitudeHistory">
+        <h3>Daily Progress History</h3>
+        <ul></ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const skills = ['sql', 'java', 'powerbi', 'javascript', 'html', 'css', 'communication', 'cybersecurity', 'aptitude'];
+
+    // Load tasks and history from localStorage
+    function loadData() {
+      skills.forEach(skill => {
+        // Load tasks
+        const tasks = JSON.parse(localStorage.getItem(skill + 'Tasks')) || [];
+        const list = document.getElementById(skill + 'List');
+        list.innerHTML = '';
+        tasks.forEach(task => addTaskToDOM(skill, task.text, task.completed));
+        updateProgress(skill);
+
+        // Load history
+        const history = JSON.parse(localStorage.getItem(skill + 'History')) || [];
+        const historyList = document.getElementById(skill + 'History').querySelector('ul');
+        historyList.innerHTML = '';
+        history.forEach(entry => {
+          const li = document.createElement('li');
+          li.textContent = `${entry.date}: ${entry.completed}/${entry.total} (${entry.percentage}%)`;
+          historyList.appendChild(li);
+        });
+      });
+    }
+
+    // Add task to DOM
+    function addTaskToDOM(skill, text, completed = false) {
+      const list = document.getElementById(skill + 'List');
+      const li = document.createElement('li');
+      if (completed) li.classList.add('completed');
+      li.innerHTML = `
+        <span class="task-text">${text}</span>
+        <button class="complete-btn" onclick="toggleComplete(this)">${completed ? 'Undo' : 'Complete'}</button>
+        <button class="delete-btn" onclick="deleteTask(this)">Delete</button>
+      `;
+      list.appendChild(li);
+    }
+
+    // Add new task
+    function addTask(skill) {
+      const input = document.getElementById(skill + 'Input');
+      const text = input.value.trim();
+      if (text === '') return;
+      addTaskToDOM(skill, text);
+      saveTasks(skill);
+      updateProgress(skill);
+      input.value = '';
+    }
+
+    // Toggle complete
+    function toggleComplete(button) {
+      const li = button.parentElement;
+      li.classList.toggle('completed');
+      button.textContent = li.classList.contains('completed') ? 'Undo' : 'Complete';
+      const skill = li.parentElement.id.replace('List', '');
+      saveTasks(skill);
+      updateProgress(skill);
+    }
+
+    // Delete task
+    function deleteTask(button) {
+      const li = button.parentElement;
+      const skill = li.parentElement.id.replace('List', '');
+      li.remove();
+      saveTasks(skill);
+      updateProgress(skill);
+    }
+
+    // Save tasks to localStorage
+    function saveTasks(skill) {
+      const list = document.getElementById(skill + 'List');
+      const tasks = Array.from(list.children).map(li => ({
+        text: li.querySelector('.task-text').textContent,
+        completed: li.classList.contains('completed')
+      }));
+      localStorage.setItem(skill + 'Tasks', JSON.stringify(tasks));
+    }
+
+    // Update progress
+    function updateProgress(skill) {
+      const list = document.getElementById(skill + 'List');
+      const total = list.children.length;
+      const completed = Array.from(list.children).filter(li => li.classList.contains('completed')).length;
+      const progress = document.getElementById(skill + 'Progress');
+      const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+      progress.textContent = `Progress: ${completed}/${total} (${percentage}%)`;
+      return { completed, total, percentage };
+    }
+
+    // Log daily progress
+    function logDailyProgress(skill) {
+      const { completed, total, percentage } = updateProgress(skill);
+      const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD format
+      const history = JSON.parse(localStorage.getItem(skill + 'History')) || [];
+      
+      // Check if already logged today
+      if (history.length > 0 && history[history.length - 1].date === today) {
+        alert('You have already logged progress for today. Update tomorrow!');
+        return;
+      }
+      
+      history.push({ date: today, completed, total, percentage });
+      localStorage.setItem(skill + 'History', JSON.stringify(history));
+      
+      const historyList = document.getElementById(skill + 'History').querySelector('ul');
+      const li = document.createElement('li');
+      li.textContent = `${today}: ${completed}/${total} (${percentage}%)`;
+      historyList.appendChild(li);
+    }
+
+    // Load data on page load
+    window.onload = loadData;
+
+    // Add tasks with Enter key
+    skills.forEach(skill => {
+      document.getElementById(skill + 'Input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') addTask(skill);
+      });
+    });
+  </script>
+</body>
+</html>
